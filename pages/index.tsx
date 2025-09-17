@@ -1,4 +1,10 @@
 import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
+const CriptaMessaggi = dynamic(
+  () => import("../components/CriptaMessaggi"),
+  { ssr: false } // evita SSR per le Web Crypto API
+);
+
 
 export default function Home() {
   return (
@@ -89,6 +95,15 @@ function AppGrid() {
         <AppCard title="Spese & Entrate Mensili" emoji="📊🧾" description="Pannello per tracciare budget mensile e report annuale.">
           <ComingSoon name="Spese & Entrate" />
         </AppCard>
+
+        <AppCard
+  title="Cripta Messaggi"
+  emoji="🔐"
+  description="Cifra/decifra testi con password (AES-GCM), tutto nel browser."
+>
+  <CriptaMessaggi />
+</AppCard>
+
       </div>
     </section>
   );
@@ -205,4 +220,5 @@ function formatMoney(n: number) {
   } catch {
     return `${n.toFixed(0)} €`;
   }
+ // se non è già importato in alto
 }
